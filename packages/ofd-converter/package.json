@@ -1,0 +1,93 @@
+{
+  "name": "ofd-converter",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "一个纯前端实现的 OFD 文档预览和转换库",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "rollup -c",
+    "build:watch": "rollup -c -w",
+    "dev": "npm run build:watch",
+    "prepublishOnly": "npm run build",
+    "test": "echo \"暂无测试\" && exit 0",
+    "version:major": "bash scripts/version.sh major",
+    "version:minor": "bash scripts/version.sh minor",
+    "version:patch": "bash scripts/version.sh patch",
+    "publish:npm": "bash scripts/publish.sh"
+  },
+  "keywords": [
+    "ofd",
+    "preview",
+    "converter",
+    "vue",
+    "react",
+    "typescript",
+    "文档预览",
+    "文档转换"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "peerDependencies": {
+    "vue": "^3.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "jszip-utils": "^0.1.0",
+    "jspdf": "^2.5.1",
+    "file-saver": "^2.0.5",
+    "html2canvas": "^1.4.1",
+    "ofd-xml-parser": "^0.0.6",
+    "js-md5": "^0.8.3",
+    "js-sha1": "^0.7.0",
+    "@lapo/asn1js": "^2.1.1",
+    "jsrsasign": "^11.1.0",
+    "jsrsasign-util": "^1.0.5",
+    "sm-crypto": "^0.3.13",
+    "web-streams-polyfill": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/file-saver": "^2.0.5",
+    "@types/html2canvas": "^1.0.0",
+    "typescript": "^5.3.0",
+    "tslib": "^2.6.0",
+    "rollup": "^4.0.0",
+    "@rollup/plugin-typescript": "^11.1.0",
+    "@rollup/plugin-node-resolve": "^15.0.0",
+    "@rollup/plugin-commonjs": "^25.0.0",
+    "rollup-plugin-dts": "^6.0.0",
+    "rollup-plugin-peer-deps-external": "^2.0.0"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./dist/*": "./dist/*"
+  }
+}
